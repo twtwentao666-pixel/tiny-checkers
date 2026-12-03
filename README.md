@@ -17,7 +17,7 @@ Bitboard alpha-beta with iterative deepening under a fixed node budget (never a 
 
 ## Verify
 
-Perft from the start: 7 / 49 / 302 / 1469 / 7361 / 36768 / 179740 (the correct English draughts counts). Move generation, evaluation, and incremental deltas match reference implementations with 0 mismatches over hundreds of positions; output is byte-identical across `PYTHONHASHSEED` values. Paired self-play against the previous submission: 29 wins, 1 loss, 18 draws in 48 games (+232 Elo); local grade Elo 1207–1358 across house-seed draws for this evaluation family.
+Perft from the start: 7 / 49 / 302 / 1469 / 7361 / 36768 / 179740. Move generation, evaluation, and incremental deltas match reference implementations with 0 mismatches; output is byte-identical across `PYTHONHASHSEED` values. Paired self-play vs the previous submission: 29 wins, 1 loss, 18 draws in 48 games (+232 Elo).
 
 ## Run
 
