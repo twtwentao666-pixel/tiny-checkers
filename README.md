@@ -10,14 +10,14 @@ A checkers engine (8×8 English draughts) in a single `main.py` of 4,096 bytes o
 
 Bitboard alpha-beta with iterative deepening under a fixed node budget (never a clock, so replays are deterministic):
 
-- Move generation by recursive multi-jump search over precomputed jump tables; at leaf nodes mobility is counted without building the move list. Compulsory capture, crowning ends the move; 40-ply quiet draw and 400-ply cap.
-- Alpha-beta with principal-variation search (null-window probes with re-search). Transposition table (262,144-entry direct-mapped array keyed by an exact position key, exact/lower/upper flags, mate-distance adjustment), killer moves, capture ordering by victim value, crowning bonus.
-- Evaluation: material (man 100, king 280) + piece-square tables for men and kings + a trade term that rewards the side ahead as pieces come off + leaf mobility.
-- Node budget by phase: 6,600 nodes with 18+ pieces, 13,200 with 12–17, 27,200 below 12. About 80,000 nodes/second locally.
+- Move generation: shift-based quiet targets per direction with per-target origin recovery, recursive multi-jump search over precomputed jump tables for captures; at leaf nodes mobility is counted by shifts without building the move list. Compulsory capture, crowning ends the move; 40-ply quiet draw and 400-ply cap.
+- Alpha-beta with principal-variation search (null-window probes with re-search), stable root move ordering across iterative-deepening iterations. Transposition table (524,288-entry direct-mapped array, exact position key including the draw counter, folded-xor index, exact/lower/upper flags, mate-distance adjustment), killer moves, TT-first capture ordering by victim value.
+- Evaluation: distilled from depth-9 search values on 6,000 diverse positions (prior-shrunk ridge fit with piece-square smoothness): material (man 78, king 350) + fitted piece-square tables + separate man/king endgame tapers + leaf mobility, maintained incrementally through make-move deltas.
+- Node budget by phase: 6,500 nodes with 18+ pieces, 13,000 with 12–17, 26,000 below 12. Local thinking time about 292 s per 24 games (limit 360 s).
 
 ## Verify
 
-Perft from the start: 7 / 49 / 302 / 1469 / 7361 / 36768 (the correct English draughts counts). Move generation and evaluation match the previous version with 0 mismatches over 816 positions; PVS fixed-depth values match plain alpha-beta on 449 positions at two depths. Output is byte-identical across `PYTHONHASHSEED` 0/1/42. Paired self-play against the previous submission: 11 wins, 8 losses, 21 draws in 40 games; local grade Elo 1242.
+Perft from the start: 7 / 49 / 302 / 1469 / 7361 / 36768 / 179740 (the correct English draughts counts). Move generation, evaluation, and incremental deltas match reference implementations with 0 mismatches over hundreds of positions; output is byte-identical across `PYTHONHASHSEED` values. Paired self-play against the previous submission: 29 wins, 1 loss, 18 draws in 48 games (+232 Elo); local grade Elo 1207–1358 across house-seed draws for this evaluation family.
 
 ## Run
 
