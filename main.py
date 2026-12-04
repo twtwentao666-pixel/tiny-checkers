@@ -21,7 +21,7 @@ def jp(sq,st,c,oc,th,tk,ms):
   else:jp(l,st,c,oc&~(1<<m),th&~(1<<m),t,ms)
  if not a and tk:ms.append(st|sq<<5|tk<<11)
 def gn(b,w,k,s,d=1):
- us,th=(b,w)[::1-2*s];em=~(b|w);ms=[];A=(us,us&k)[s];B=us+(us&k)-A
+ us,th=(b,w)[::1-2*s];em=~(b|w)&4294967295;ms=[];A=(us,us&k)[s];B=us+(us&k)-A
  t0=(A&E1)<<4|(A>>3&E2)<<8;t1=(A&E2)<<3|(A&E1<<4)<<4;t2=(B&E1)>>4|B>>3&E2;t3=(B&E2)>>5|B>>4&E1
  if(t0|t1|t2|t3)&th:
   x=us
